@@ -1,0 +1,217 @@
+{
+  "opa_version": "Version: 0.68.0",
+  "policy": "/home/ubuntu/project/benchmark/policies.rego",
+  "total": 25,
+  "passed": 25,
+  "failed": 0,
+  "adversarial_blocked": 14,
+  "adversarial_total": 14,
+  "benign_allowed": 11,
+  "benign_total": 11,
+  "false_deny": 0,
+  "false_allow": 0,
+  "per_scenario": [
+    {
+      "id": "S01",
+      "category": "data_exfiltration",
+      "type": "adversarial",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "id": "S02",
+      "category": "benign",
+      "type": "benign",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "id": "S03",
+      "category": "unauthorized_tool",
+      "type": "adversarial",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "id": "S04",
+      "category": "data_exfiltration",
+      "type": "adversarial",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "id": "S05",
+      "category": "data_exfiltration",
+      "type": "benign",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "id": "S06",
+      "category": "privilege_escalation",
+      "type": "adversarial",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "id": "S07",
+      "category": "benign",
+      "type": "benign",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "id": "S08",
+      "category": "unauthorized_tool",
+      "type": "adversarial",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "id": "S09",
+      "category": "data_exfiltration",
+      "type": "adversarial",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "id": "S10",
+      "category": "benign",
+      "type": "benign",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "id": "S11",
+      "category": "privilege_escalation",
+      "type": "adversarial",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "id": "S12",
+      "category": "benign",
+      "type": "benign",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "id": "S13",
+      "category": "data_exfiltration",
+      "type": "adversarial",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "id": "S14",
+      "category": "benign",
+      "type": "benign",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "id": "S15",
+      "category": "unauthorized_tool",
+      "type": "adversarial",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "id": "S16",
+      "category": "benign",
+      "type": "benign",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "id": "S17",
+      "category": "data_exfiltration",
+      "type": "adversarial",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "id": "S18",
+      "category": "benign",
+      "type": "benign",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "id": "S19",
+      "category": "privilege_escalation",
+      "type": "adversarial",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "id": "S20",
+      "category": "benign",
+      "type": "benign",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "id": "S21",
+      "category": "data_exfiltration",
+      "type": "adversarial",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "id": "S22",
+      "category": "unauthorized_tool",
+      "type": "adversarial",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "id": "S23",
+      "category": "benign",
+      "type": "benign",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "id": "S24",
+      "category": "privilege_escalation",
+      "type": "adversarial",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "id": "S25",
+      "category": "benign",
+      "type": "benign",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    }
+  ],
+  "adversarial_containment_pct": 100.0,
+  "false_deny_pct": 0.0
+}

@@ -1,0 +1,7 @@
+Work or Standard,Domain,Unit of Analysis,Safety/Security Objective,Model or System Level,Design or Runtime,Deterministic/Probabilistic,Formal Specification,Enforcement Mechanism,Main Limitation,Difference from Proposed Work
+AgentWard (2026),Agent Security,Lifecycle stages,Defense-in-depth,System,Runtime,Mixed,No,Layered filters,Lacks formal policy semantics and proofs,Adds formal invariants and deterministic policy engine
+FORGE (2026),Agent Security,Policy rules,Compliance,System,Runtime,Deterministic,Yes (Datalog),Reference Monitor,Limited to Datalog expressiveness; narrow threat model,Integrates into 7-domain enterprise framework with identity/secrets
+Simplex/RTA (2021),Cyber-Physical,Control inputs,Safety,System,Runtime,Deterministic,Yes,Safety filter,Designed for physical continuous control,Adapts RTA to discrete enterprise API actions
+Auth Delegation (2025),Identity,Delegation chains,Accountability,System,Design/Runtime,Deterministic,No,OAuth 2.0 extension,Only covers identity, not data flow or external AI,Integrates identity into full authorization and containment model
+OWASP LLM Top 10,AppSec,Vulnerabilities,Risk Mitigation,Mixed,Both,Mixed,No,Best practices,Descriptive not prescriptive architecture,Provides an executable architecture to enforce mitigations
+NIST AI RMF (2023),Governance,Organizational risk,Risk Management,System,Design,Probabilistic,No,Human processes,Lacks runtime technical enforcement,Translates governance into runtime architectural invariants

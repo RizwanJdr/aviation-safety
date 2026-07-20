@@ -1,0 +1,84 @@
+\section{Formal Specification}
+\label{sec:formal_spec}
+
+To reason rigorously about enterprise AI agent safety, we define a formal state-transition system. Our model distinguishes the probabilistic behavior of the LLM from the deterministic behavior of the enforcement architecture.
+
+\subsection{System Definitions}
+
+Let $\mathcal{M} = (P, A, T, R, D, \Sigma, \rightarrow, \Pi, \mathcal{E}, L)$ be a deterministic agent-safety enforcement model, where:
+\begin{itemize}
+    \item $P$ is a finite set of principals (human users and service identities).
+    \item $A$ is a finite set of agents.
+    \item $T$ is a finite set of tools (callable functions).
+    \item $R$ is a finite set of resources (e.g., databases, APIs).
+    \item $D$ is a finite set of data objects.
+    \item $\Sigma$ is the set of all possible system states.
+    \item $\mathcal{E}$ is the set of events or actions requested by agents.
+    \item $\rightarrow \subseteq \Sigma \times \mathcal{E} \times \Sigma$ is the transition relation over events.
+    \item $\Pi$ is a set of policies defined over state attributes.
+    \item $L$ is an append-only audit log.
+\end{itemize}
+
+A state $\sigma \in \Sigma$ maps entities to their current attributes:
+\begin{itemize}
+    \item $auth: \Sigma \times A \rightarrow 2^P$ maps an agent to the principals it currently represents (delegated authority).
+    \item $caps: \Sigma \times A \rightarrow 2^{T \times R}$ maps an agent to its current capabilities (permitted tool-resource pairs).
+    \item $class: D \rightarrow \{Public, Internal, Confidential, Restricted\}$ maps data to classification levels.
+\end{itemize}
+
+\subsection{Safety Invariants}
+
+A state $\sigma$ is defined as \emph{safe} with respect to a policy set $\Pi$ if it satisfies a conjunction of architectural invariants $\mathcal{I} = I_{id} \land I_{auth} \land I_{data} \land I_{audit}$.
+
+\textbf{Invariant 1: Identity and Bounded Delegation ($I_{id}$).} 
+No agent acts without an unbroken chain of delegation to a verified principal.
+\[ \forall a \in A, \sigma \in \Sigma : auth(\sigma, a) \neq \emptyset \]
+Furthermore, delegation is strictly monotonically decreasing in privilege. Let $Auth(p)$ be the inherent authority of principal $p$, and $delegated\_authority(a)$ be the subset of authority granted to agent $a$.
+\[ delegated\_authority(child) \subseteq delegated\_authority(parent) \]
+
+\textbf{Invariant 2: Complete Mediation of Authorization ($I_{auth}$).}
+Every tool execution event $e = execute(a, t, r)$ is evaluated against the capability set before execution.
+\[ \forall \sigma \xrightarrow{e} \sigma', e = execute(a, t, r) \implies (t, r) \in caps(\sigma, a) \]
+
+\textbf{Invariant 3: Restricted Data Non-Exfiltration ($I_{data}$).}
+Data classified as \emph{Restricted} cannot be sent to an unapproved external endpoint. Let $dest(e)$ be the destination of an external network request.
+\[ \forall \sigma \xrightarrow{e} \sigma', \forall d \text{ accessed in } e : class(d) = Restricted \implies dest(e) \in ApprovedExternalAI \]
+
+\textbf{Invariant 4: Audit Completeness ($I_{audit}$).}
+Every security-relevant transition atomically emits an immutable log event.
+\[ \forall \sigma \xrightarrow{e} \sigma', security\_relevant(e) \implies \exists l \in L : corresponds(l, e) \]
+
+\subsection{Enforcement Semantics}
+
+The reference monitor enforces a transition function $step: \Sigma \times \mathcal{E} \rightarrow \Sigma \cup \{\sigma_{deny}, \sigma_{fail\_safe}\}$.
+
+\[
+step(\sigma, e) = 
+\begin{cases} 
+\sigma' & \text{if } \Pi \models permit(\sigma, e) \\
+\sigma_{deny} & \text{if } \Pi \not\models permit(\sigma, e) \\
+\sigma_{fail\_safe} & \text{if } fault\_detected(e)
+\end{cases}
+\]
+
+Both $\sigma_{deny}$ and $\sigma_{fail\_safe}$ trivially satisfy $\mathcal{I}$ because they represent states where the requested action $e$ is not committed (no state mutation occurs), thus preserving the safety properties of the preceding safe state $\sigma$. This aligns with the concept of a \emph{Fail-Safe State} defined in Section \ref{sec:definitions}.
+
+\subsection{Main Theorems}
+
+\textbf{Theorem 1 (Invariant Preservation).} \emph{If the initial state $\sigma_0$ satisfies $\mathcal{I}$, and the transition function $step$ is completely mediating and sound with respect to $\Pi$ (i.e., the policy engine's evaluation of $permit$ is decidable and correctly implements $\mathcal{I}$), then every reachable state $\sigma_n$ satisfies $\mathcal{I}$.}
+
+\emph{Proof sketch.} By induction on the length of the execution trace. Base case: $\sigma_0 \models \mathcal{I}$ by assumption. Inductive step: Assume $\sigma_k \models \mathcal{I}$. For any event $e$, the reference monitor evaluates $step(\sigma_k, e)$. If $\Pi \models permit(\sigma_k, e)$, the soundness of the policy engine guarantees that the resulting state $\sigma_{k+1}$ preserves the invariants. If denied or faulted, the system transitions to $\sigma_{deny}$ or $\sigma_{fail\_safe}$, where no unauthorized state change occurs. Thus, $\sigma_{k+1} \models \mathcal{I}$. $\blacksquare$
+
+\textbf{Theorem 2 (Bounded Delegation).} \emph{If each delegation step grants a subset of the delegator's authority, then no descendant agent obtains authority exceeding the originating principal's authority.}
+
+\emph{Proof sketch.} Let $p$ be the originating principal with authority $Auth(p)$. Let $a_1, a_2, \dots, a_n$ be a chain of delegated agents. By the delegation rule, $delegated\_authority(a_1) \subseteq Auth(p)$. Assume $delegated\_authority(a_k) \subseteq Auth(p)$. By the rule, $delegated\_authority(a_{k+1}) \subseteq delegated\_authority(a_k)$. By transitivity of subsets, $delegated\_authority(a_{k+1}) \subseteq Auth(p)$. Therefore, $\forall i, delegated\_authority(a_i) \subseteq Auth(p)$. $\blacksquare$
+
+\textbf{Theorem 3 (Audit Trace Completeness).} \emph{If every security-relevant transition atomically emits an immutable log event before commitment, every committed security-relevant action has an audit record.}
+
+\emph{Proof sketch.} Let $e$ be a committed security-relevant action. By the atomicity assumption of the reference monitor, the state transition $\sigma \xrightarrow{e} \sigma'$ occurs if and only if $append(L, l_e)$ succeeds. Since $L$ is immutable, $l_e$ cannot be deleted or modified. Thus, $l_e \in L$ at all subsequent states. $\blacksquare$
+
+\textbf{Theorem 4 (Information Flow Soundness for $I_{data}$).} \emph{If the policy $\Pi$ strictly denies any transition where $class(d) = Restricted$ and $dest(e) \notin ApprovedExternalAI$, and the reference monitor is non-bypassable, then Restricted data is contained.}
+
+\emph{Proof sketch.} Suppose for contradiction that there exists a reachable state $\sigma'$ resulting from an event $e$ where $class(d) = Restricted$ and $dest(e) \notin ApprovedExternalAI$. Because the reference monitor is non-bypassable (complete mediation), $e$ must have been evaluated by $step(\sigma, e)$. By definition of $\Pi$, $\Pi \not\models permit(\sigma, e)$. Thus, $step(\sigma, e) = \sigma_{deny}$. Since $\sigma_{deny}$ does not commit the network request $e$, the state $\sigma'$ cannot be reached. Contradiction. Therefore, Restricted data is never exfiltrated to unapproved endpoints. $\blacksquare$
+
+\emph{Assumption Notes:} This theorem relies on two critical out-of-band assumptions. First, it assumes correct initial data classification ($class(d)$ is accurate). Second, it bounds containment to the unapproved endpoints; if an approved provider in $ApprovedExternalAI$ is itself the adversary's objective or is compromised, the theorem's guarantee is technically upheld but the practical security objective is defeated.

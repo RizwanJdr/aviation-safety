@@ -1,0 +1,6 @@
+Requirement ID,Requirement Text,Framework Domain,Related Standard,Exact Clause/Section,Relationship,Verification Source,Limitation
+DASP-ID-01,The system SHALL associate every executed agent action with an authenticated principal.,Identity,NIST SP 800-207,Section 2.1 (Tenet 6),Implements,NIST Pubs,Requires continuous authentication.
+DASP-PERM-01,The system SHALL evaluate authorization before every security-relevant tool execution.,Permissions,NIST SP 800-207,Section 2.1 (Tenet 3),Implements,NIST Pubs,Latency overhead.
+DASP-DATA-01,The system SHALL prevent data classified as Restricted from being transmitted to an unapproved external AI service.,Data,ISO/IEC 27001:2022,A.5.14 (Information transfer),Refines,ISO Catalogue,Requires accurate data tagging.
+DASP-AUD-01,The system SHALL generate a tamper-evident record for every security-relevant action.,Audit,ISO/IEC 27001:2022,A.8.15 (Logging),Supports,ISO Catalogue,Storage costs.
+DASP-GOV-01,The system SHALL identify the active policy version associated with each security-relevant decision.,Governance,ISO/IEC 42001:2023,Clause 8.1 (Operational planning and control),Supports,ISO Catalogue,Policy distribution sync issues.

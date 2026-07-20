@@ -1,0 +1,16 @@
+\section{Definitions and Terminology}
+\label{sec:definitions}
+
+To ensure conceptual precision, we define the following central terms used throughout this article:
+
+\begin{itemize}
+    \item \textbf{Enterprise AI Agent}: An autonomous or semi-autonomous software entity driven by a Large Language Model (LLM) that executes tasks on behalf of a principal within an enterprise environment, utilizing tools and accessing enterprise resources.
+    \item \textbf{Principal}: An authenticated entity (human user or machine identity) that possesses inherent authority and can delegate a subset of that authority to an agent.
+    \item \textbf{Tool}: A discrete, callable function or API exposed to the agent, allowing it to interact with external systems or perform computations.
+    \item \textbf{Architectural Invariant}: A property of the system state that is guaranteed to hold true before and after any state transition, enforced by the system's structural design rather than probabilistic behavior.
+    \item \textbf{Runtime Enforcement}: The process of mediating agent actions at the moment of execution, evaluating them against explicit policies, and blocking or modifying them if they violate constraints.
+    \item \textbf{Deterministic Control}: A safety control whose allow/deny or containment result is determined by an explicit policy and trusted enforcement mechanism (e.g., a reference monitor) rather than by unconstrained natural-language generation by the LLM.
+    \item \textbf{Complete Mediation}: The architectural property wherein every security-relevant access request or state transition must pass through the policy enforcement point; it cannot be bypassed.
+    \item \textbf{Fail-Safe State}: A predefined system state entered when a fault, policy violation, or unresolvable uncertainty occurs, designed to prevent harm (e.g., halting execution, revoking tokens).
+    \item \textbf{Containment}: The isolation of a failed or compromised component to prevent the propagation of the fault or attack to other parts of the system.
+\end{itemize}
